@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የእኛ ብቻ ቴሌግራም 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="card login-card">
+    <div class="login-header-icon">💖</div>
+    <h2>የእኛ ብቻ ቴሌግራም</h2>
+    <p class="login-sub">ለማግኘት የሚስጥር ቁጥር እና ስምሽን አስገቢ</p>
+    
+    <div class="input-group">
+      <input type="text" id="user-name" placeholder="ስም">
+    </div>
+    
+    <div class="input-group">
+      <input type="password" id="passcode" placeholder="የሚስጥር ቁጥር">
+    </div>
+
+    <button onclick="login()" class="login-btn">ግቢ / ግባ ✨</button>
+    
+    <!-- የሚያምር የፍቅር አበባ እና የፍቅር ምልክት -->
+    <div class="love-flower-container">
+      <span class="flower">🌹</span>
+      <span class="flower">🌸</span>
+      <span class="flower">💖</span>
+      <span class="flower">🌸</span>
+      <span class="flower">🌹</span>
+    </div>
+
+    <p id="login-error" class="error"></p>
+  </div>
+
+  <!-- Chat Screen -->
+  <div id="chat-screen" class="card hidden">
+    <div class="chat-header">
+      <div id="header-info">
+        <h3>ፍቅር ቻት ❤️ <span id="status-text" class="status-indicator online">● Online</span></h3>
+      </div>
+      <div class="header-buttons">
+        <button class="call-btn" onclick="startVideoCall()" title="ቪዲዮ ኮል ጀምር">📹 ኮል</button>
+        <button class="logout-btn" onclick="logout()">ውጣ</button>
+      </div>
+    </div>
+    
+    <!-- Video Call Screen -->
+    <div id="video-container" class="video-container hidden">
+      <video id="remote-video" autoplay playsinline></video>
+      <video id="local-video" autoplay playsinline muted></video>
+      <button class="hangup-btn" onclick="endVideoCall()">ኮሉን ዝጋ ❌</button>
+    </div>
+
+    <div id="messages-container" class="messages-container"></div>
+
+    <!-- Edit banner -->
+    <div id="edit-banner" class="edit-banner hidden">
+      <span>መልእክት እያስተካከልክ/ሽ ነው...</span>
+      <button onclick="cancelEdit()">✕</button>
+    </div>
+
+    <!-- Pop-up Emoji Picker Window -->
+    <div id="emoji-popup" class="emoji-popup hidden">
+      <span onclick="insertEmoji('❤️')">❤️</span>
+      <span onclick="insertEmoji('💖')">💖</span>
+      <span onclick="insertEmoji('💕')">💕</span>
+      <span onclick="insertEmoji('😘')">😘</span>
+      <span onclick="insertEmoji('🥰')">🥰</span>
+      <span onclick="insertEmoji('😍')">😍</span>
+      <span onclick="insertEmoji('🌹')">🌹</span>
+      <span onclick="insertEmoji('😂')">😂</span>
+      <span onclick="insertEmoji('😊')">😊</span>
+      <span onclick="insertEmoji('🙈')">🙈</span>
+      <span onclick="insertEmoji('👍')">👍</span>
+      <span onclick="insertEmoji('🔥')">🔥</span>
+      <span onclick="insertEmoji('😭')">😭</span>
+      <span onclick="insertEmoji('🙏')">🙏</span>
+      <span onclick="insertEmoji('✨')">✨</span>
+    </div>
+
+    <div class="input-area">
+      <button class="emoji-toggle-btn" onclick="toggleEmojiPopup()" title="ኢሞጂ መምረጫ">😊</button>
+
+      <input type="file" id="media-input" accept="image/*,video/*" style="display: none;" onchange="sendMedia(event)">
+      <button onclick="document.getElementById('media-input').click()" class="attach-btn" title="ፎቶ/ቪዲዮ ላክ">📎</button>
+      
+      <button id="mic-btn" class="mic-btn" onclick="toggleVoiceRecord()" title="ድምፅ መቅረጫ">🎤</button>
+      
+      <input type="text" id="message-input" placeholder="መልእክት ፃፍ/ፊ..." onkeypress="handleKeyPress(event)">
+      <button onclick="sendMessage()" id="send-btn">ላክ 💌</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
